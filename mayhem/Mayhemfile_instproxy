@@ -1,0 +1,11 @@
+project: savantenvs/libimobiledevice
+target: instproxy
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/instproxy/testsuite
+
+cmds:
+  - cmd: /mayhem/mayhem/out/fuzz_instproxy
+    libfuzzer: true
+    timeout: 5

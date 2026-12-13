@@ -1,0 +1,11 @@
+project: savantenvs/libimobiledevice
+target: streams
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/streams/testsuite
+
+cmds:
+  - cmd: /mayhem/mayhem/out/fuzz_streams
+    libfuzzer: true
+    timeout: 5

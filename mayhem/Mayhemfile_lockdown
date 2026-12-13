@@ -1,0 +1,11 @@
+project: savantenvs/libimobiledevice
+target: lockdown
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/lockdown/testsuite
+
+cmds:
+  - cmd: /mayhem/mayhem/out/fuzz_lockdown
+    libfuzzer: true
+    timeout: 5

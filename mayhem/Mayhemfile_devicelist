@@ -1,0 +1,11 @@
+project: savantenvs/libimobiledevice
+target: devicelist
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/devicelist/testsuite
+
+cmds:
+  - cmd: /mayhem/mayhem/out/fuzz_devicelist
+    libfuzzer: true
+    timeout: 5

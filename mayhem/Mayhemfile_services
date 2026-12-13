@@ -1,0 +1,11 @@
+project: savantenvs/libimobiledevice
+target: services
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/services/testsuite
+
+cmds:
+  - cmd: /mayhem/mayhem/out/fuzz_services
+    libfuzzer: true
+    timeout: 5

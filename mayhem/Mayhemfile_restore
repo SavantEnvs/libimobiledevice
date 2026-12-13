@@ -1,0 +1,11 @@
+project: savantenvs/libimobiledevice
+target: restore
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/restore/testsuite
+
+cmds:
+  - cmd: /mayhem/mayhem/out/fuzz_restore
+    libfuzzer: true
+    timeout: 5
